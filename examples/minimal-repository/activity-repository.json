@@ -1,0 +1,51 @@
+{
+  "format_version": 1,
+  "required_paths": [
+    "README.md",
+    "schema",
+    "data",
+    "data/activities.csv",
+    "data/sources.csv"
+  ],
+  "tables": [
+    {
+      "name": "activities",
+      "path": "data/activities.csv",
+      "primary_key": "activity_id",
+      "id_pattern": "ACT-[0-9]{4}",
+      "required_fields": ["activity_id", "canonical_name", "status"],
+      "controlled_values": {
+        "status": ["Candidate", "Canonical", "Excluded"]
+      }
+    },
+    {
+      "name": "sources",
+      "path": "data/sources.csv",
+      "primary_key": "source_id",
+      "id_pattern": "SRC-[0-9]{4}",
+      "required_fields": ["source_id", "activity_id", "title", "verification_status"],
+      "controlled_values": {
+        "verification_status": ["Unverified", "Checked"]
+      }
+    }
+  ],
+  "foreign_keys": [
+    {
+      "from_table": "sources",
+      "from_field": "activity_id",
+      "to_table": "activities"
+    }
+  ],
+  "coverage_rules": [
+    {
+      "root_table": "activities",
+      "linked_table": "sources",
+      "linked_field": "activity_id",
+      "severity": "ERROR"
+    }
+  ],
+  "checkpoint": {
+    "include": ["README.md", "activity-repository.json", "schema/**", "data/**"]
+  }
+}
+

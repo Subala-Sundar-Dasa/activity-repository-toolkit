@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If this software supports your work, please cite it using this metadata."
+title: "Activity Repository Toolkit"
+type: software
+version: 0.1.0
+date-released: 2026-08-10
+authors:
+  - name: "Subala Sundar Dasa"
+repository-code: "https://github.com/Subala-Sundar-Dasa/activity-repository-toolkit"
+license: MIT
+
