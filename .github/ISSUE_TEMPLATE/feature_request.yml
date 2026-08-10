@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a reusable repository-integrity feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: failure_mode
+    attributes:
+      label: Repository failure mode
+      description: What real, generalizable integrity problem should the feature detect or prevent?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe expected inputs, output, severity, and compatibility considerations.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example
+      description: Provide a privacy-safe example if useful.
+
